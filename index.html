@@ -49,8 +49,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-image: 
-                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.05) 35px, rgba(255,255,255,.05) 70px);
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.05) 35px, rgba(255,255,255,.05) 70px);
             pointer-events: none;
         }
 
@@ -61,7 +60,6 @@
             margin-bottom: 0.5rem;
             position: relative;
             z-index: 1;
-            animation: slideDown 0.8s ease-out;
         }
 
         .subtitle {
@@ -69,23 +67,6 @@
             color: var(--accent-gold);
             position: relative;
             z-index: 1;
-            animation: fadeIn 1s ease-out 0.3s both;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
         }
 
         nav {
@@ -154,11 +135,13 @@
             line-height: 1.9;
         }
 
+        /* TABLE STYLES */
         .table-wrapper {
-            overflow-x: auto;
             margin: 2rem 0;
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         table {
@@ -240,9 +223,26 @@
             font-size: 0.95rem;
         }
 
+        /* MOBILE RESPONSIVE */
         @media (max-width: 768px) {
             h1 {
                 font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .section-intro {
+                font-size: 0.95rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
             }
 
             nav ul {
@@ -252,22 +252,108 @@
             nav a {
                 border-right: none;
                 border-bottom: 1px solid rgba(255,255,255,0.2);
+                padding: 0.8rem 1rem;
+                font-size: 0.85rem;
             }
 
             nav li:last-child a {
                 border-bottom: none;
             }
 
+            /* Card-based table layout for mobile */
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 1.5rem;
+                border: 2px solid var(--accent-gold);
+                border-radius: 6px;
+                overflow: hidden;
+                background: white;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                padding: 0;
+            }
+
+            td {
+                display: block;
+                border: none;
+                padding: 0.7rem;
+                border-bottom: 1px solid var(--stone);
+                position: relative;
+                padding-left: 45%;
+            }
+
+            td:last-child {
+                border-bottom: none;
+            }
+
+            td:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0.7rem;
+                font-family: 'Cinzel', serif;
+                font-weight: 700;
+                font-size: 0.75rem;
+                color: var(--accent-gold);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                width: 40%;
+            }
+
+            tr:first-child td {
+                padding-top: 0.7rem;
+            }
+
+            tr:hover {
+                background-color: rgba(212, 165, 116, 0.05);
+            }
+
+            .prophet-badge {
+                font-size: 0.7rem;
+                padding: 0.15rem 0.4rem;
+            }
+
+            header {
+                padding: 2rem 1rem;
+            }
+
+            footer {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.4rem;
+            }
+
             h2 {
-                font-size: 1.8rem;
+                font-size: 1.3rem;
             }
 
-            table {
-                font-size: 0.9rem;
+            header {
+                padding: 1.5rem 1rem;
             }
 
-            th, td {
-                padding: 0.8rem 0.5rem;
+            td {
+                padding-left: 50% !important;
+                font-size: 0.85rem;
+            }
+
+            td:before {
+                width: 45%;
+                font-size: 0.7rem;
+            }
+
+            .prophet-badge {
+                font-size: 0.65rem;
+                display: block;
+                margin-top: 0.2rem;
             }
         }
     </style>
@@ -303,59 +389,59 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">4004 BC</td>
-                            <td style="font-weight: 600;">Creation & Adam</td>
-                            <td>God creates the heavens, earth, and humanity in His image</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">4004 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">Creation & Adam</td>
+                            <td data-label="Description">God creates the heavens, earth, and humanity in His image</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">2166 BC</td>
-                            <td style="font-weight: 600;">Abraham's Call</td>
-                            <td>God calls Abram from Ur, promising descendants and land</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">2166 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">Abraham's Call</td>
+                            <td data-label="Description">God calls Abram from Ur, promising descendants and land</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">1406 BC</td>
-                            <td style="font-weight: 600;">Exodus & Law</td>
-                            <td>Moses leads Israel out of Egypt; covenant and Ten Commandments given at Sinai</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">1406 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">Exodus & Law</td>
+                            <td data-label="Description">Moses leads Israel out of Egypt; covenant and Ten Commandments given at Sinai</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">1370 BC</td>
-                            <td style="font-weight: 600;">Conquest of Canaan</td>
-                            <td>Joshua leads Israel into the Promised Land</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">1370 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">Conquest of Canaan</td>
+                            <td data-label="Description">Joshua leads Israel into the Promised Land</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">1050 BC</td>
-                            <td style="font-weight: 600;">Judges Era Ends</td>
-                            <td>Samuel anoints Saul as first king of Israel</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">1050 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">Judges Era Ends</td>
+                            <td data-label="Description">Samuel anoints Saul as first king of Israel</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">1010 BC</td>
-                            <td style="font-weight: 600;">David's Kingdom</td>
-                            <td>David becomes king; establishes Jerusalem as capital; God promises eternal dynasty</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">1010 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">David's Kingdom</td>
+                            <td data-label="Description">David becomes king; establishes Jerusalem as capital; God promises eternal dynasty</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">970 BC</td>
-                            <td style="font-weight: 600;">Solomon's Reign</td>
-                            <td>Temple built in Jerusalem; kingdom at peak prosperity and wisdom</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">970 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">Solomon's Reign</td>
+                            <td data-label="Description">Temple built in Jerusalem; kingdom at peak prosperity and wisdom</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">930 BC</td>
-                            <td style="font-weight: 600;">Kingdom Divided</td>
-                            <td>Israel splits into Northern Kingdom (Israel) and Southern Kingdom (Judah)</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">930 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">Kingdom Divided</td>
+                            <td data-label="Description">Israel splits into Northern Kingdom (Israel) and Southern Kingdom (Judah)</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">722 BC</td>
-                            <td style="font-weight: 600;">Northern Kingdom Falls</td>
-                            <td>Assyria conquers Israel; ten tribes dispersed</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">722 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">Northern Kingdom Falls</td>
+                            <td data-label="Description">Assyria conquers Israel; ten tribes dispersed</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">586 BC</td>
-                            <td style="font-weight: 600;">Babylonian Exile</td>
-                            <td>Nebuchadnezzar destroys Jerusalem; Judah taken captive to Babylon</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">586 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">Babylonian Exile</td>
+                            <td data-label="Description">Nebuchadnezzar destroys Jerusalem; Judah taken captive to Babylon</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--accent-gold);">538 BC</td>
-                            <td style="font-weight: 600;">Return & Restoration</td>
-                            <td>Cyrus of Persia allows Jews to return; Temple rebuilt</td>
+                            <td data-label="Date" style="font-weight: 600; color: var(--accent-gold);">538 BC</td>
+                            <td data-label="Event" style="font-weight: 600;">Return & Restoration</td>
+                            <td data-label="Description">Cyrus of Persia allows Jews to return; Temple rebuilt</td>
                         </tr>
                     </tbody>
                 </table>
@@ -378,46 +464,46 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td style="font-weight: 600; color: var(--rich-brown);">930-913 BC</td>
-                            <td class="kingdom-north">Jeroboam I</td>
-                            <td class="kingdom-south">Rehoboam</td>
-                            <td><span class="prophet-name">Shemaiah <span class="prophet-badge prophet-south">S</span>, Ahijah <span class="prophet-badge prophet-north">N</span></span></td>
+                            <td data-label="Period" style="font-weight: 600; color: var(--rich-brown);">930-913 BC</td>
+                            <td data-label="N. Kingdom" class="kingdom-north">Jeroboam I</td>
+                            <td data-label="S. Kingdom" class="kingdom-south">Rehoboam</td>
+                            <td data-label="Prophets"><span class="prophet-name">Shemaiah <span class="prophet-badge prophet-south">S</span>, Ahijah <span class="prophet-badge prophet-north">N</span></span></td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--rich-brown);">913-873 BC</td>
-                            <td class="kingdom-north">Baasha, Elah, Zimri, Omri</td>
-                            <td class="kingdom-south">Abijah, Asa</td>
-                            <td><span class="prophet-name">Hanani <span class="prophet-badge prophet-south">S</span></span></td>
+                            <td data-label="Period" style="font-weight: 600; color: var(--rich-brown);">913-873 BC</td>
+                            <td data-label="N. Kingdom" class="kingdom-north">Baasha, Elah, Zimri, Omri</td>
+                            <td data-label="S. Kingdom" class="kingdom-south">Abijah, Asa</td>
+                            <td data-label="Prophets"><span class="prophet-name">Hanani <span class="prophet-badge prophet-south">S</span></span></td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--rich-brown);">873-853 BC</td>
-                            <td class="kingdom-north">Ahab, Ahaziah</td>
-                            <td class="kingdom-south">Jehoshaphat</td>
-                            <td><span class="prophet-name">Elijah <span class="prophet-badge prophet-north">N</span>, Micaiah <span class="prophet-badge prophet-north">N</span></span></td>
+                            <td data-label="Period" style="font-weight: 600; color: var(--rich-brown);">873-853 BC</td>
+                            <td data-label="N. Kingdom" class="kingdom-north">Ahab, Ahaziah</td>
+                            <td data-label="S. Kingdom" class="kingdom-south">Jehoshaphat</td>
+                            <td data-label="Prophets"><span class="prophet-name">Elijah <span class="prophet-badge prophet-north">N</span>, Micaiah <span class="prophet-badge prophet-north">N</span></span></td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--rich-brown);">853-841 BC</td>
-                            <td class="kingdom-north">Jehoram, Jehu</td>
-                            <td class="kingdom-south">Jehoram, Ahaziah, Joash</td>
-                            <td><span class="prophet-name">Elisha <span class="prophet-badge prophet-north">N</span></span></td>
+                            <td data-label="Period" style="font-weight: 600; color: var(--rich-brown);">853-841 BC</td>
+                            <td data-label="N. Kingdom" class="kingdom-north">Jehoram, Jehu</td>
+                            <td data-label="S. Kingdom" class="kingdom-south">Jehoram, Ahaziah, Joash</td>
+                            <td data-label="Prophets"><span class="prophet-name">Elisha <span class="prophet-badge prophet-north">N</span></span></td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--rich-brown);">841-753 BC</td>
-                            <td class="kingdom-north">Jehoahaz, Joash, Jeroboam II</td>
-                            <td class="kingdom-south">Amaziah, Uzziah</td>
-                            <td><span class="prophet-name">Jonah <span class="prophet-badge prophet-north">N</span>, Joel <span class="prophet-badge prophet-south">S</span>, Amos <span class="prophet-badge prophet-north">N</span>, Hosea <span class="prophet-badge prophet-north">N</span></span></td>
+                            <td data-label="Period" style="font-weight: 600; color: var(--rich-brown);">841-753 BC</td>
+                            <td data-label="N. Kingdom" class="kingdom-north">Jehoahaz, Joast, Jeroboam II</td>
+                            <td data-label="S. Kingdom" class="kingdom-south">Amaziah, Uzziah</td>
+                            <td data-label="Prophets"><span class="prophet-name">Jonah <span class="prophet-badge prophet-north">N</span>, Joel <span class="prophet-badge prophet-south">S</span>, Amos <span class="prophet-badge prophet-north">N</span>, Hosea <span class="prophet-badge prophet-north">N</span></span></td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--rich-brown);">753-722 BC</td>
-                            <td class="kingdom-north">Zechariah, Shallum, Menahem, Pekah, Hoshea</td>
-                            <td class="kingdom-south">Jotham, Ahaz, Hezekiah</td>
-                            <td><span class="prophet-name">Isaiah <span class="prophet-badge prophet-south">S</span>, Micah <span class="prophet-badge prophet-south">S</span></span></td>
+                            <td data-label="Period" style="font-weight: 600; color: var(--rich-brown);">753-722 BC</td>
+                            <td data-label="N. Kingdom" class="kingdom-north">Zechariah, Shallum, Menahem, Pekah, Hoshea</td>
+                            <td data-label="S. Kingdom" class="kingdom-south">Jotham, Ahaz, Hezekiah</td>
+                            <td data-label="Prophets"><span class="prophet-name">Isaiah <span class="prophet-badge prophet-south">S</span>, Micah <span class="prophet-badge prophet-south">S</span></span></td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600; color: var(--rich-brown);">722-586 BC</td>
-                            <td style="color: #999; font-style: italic;">Northern Kingdom Fallen</td>
-                            <td class="kingdom-south">Manasseh, Amon, Josiah, Jehoahaz, Jehoiakim, Jehoiachin, Zedekiah</td>
-                            <td><span class="prophet-name">Jeremiah <span class="prophet-badge prophet-south">S</span>, Zephaniah <span class="prophet-badge prophet-south">S</span>, Habakkuk <span class="prophet-badge prophet-south">S</span>, Ezekiel <span class="prophet-badge prophet-south">S</span></span></td>
+                            <td data-label="Period" style="font-weight: 600; color: var(--rich-brown);">722-586 BC</td>
+                            <td data-label="N. Kingdom" style="color: #999; font-style: italic;">Northern Kingdom Fallen</td>
+                            <td data-label="S. Kingdom" class="kingdom-south">Manasseh, Amon, Josiah, Jehoahaz, Jehoiakim, Jehoiachin, Zedekiah</td>
+                            <td data-label="Prophets"><span class="prophet-name">Jeremiah <span class="prophet-badge prophet-south">S</span>, Zephaniah <span class="prophet-badge prophet-south">S</span>, Habakkuk <span class="prophet-badge prophet-south">S</span>, Ezekiel <span class="prophet-badge prophet-south">S</span></span></td>
                         </tr>
                     </tbody>
                 </table>
@@ -426,7 +512,7 @@
 
         <section id="gospels">
             <h2>Gospel Harmony & Life of Christ</h2>
-            <p class="section-intro">A comprehensive synthesis of the four Gospel accounts showing the birth, ministry, 40+ miracles, teachings, death, and resurrection of Jesus Christ.</p>
+            <p class="section-intro">A comprehensive synthesis showing the life of Christ with 40+ major miracles, teachings, and events from birth through resurrection.</p>
 
             <div class="table-wrapper">
                 <table>
@@ -442,452 +528,252 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td style="font-weight: 600;">Annunciation to Mary</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>1:26-38</td>
-                            <td>-</td>
-                            <td>6 months before Jesus' birth; Gabriel announces miraculous conception</td>
+                            <td data-label="Event">Annunciation to Mary</td>
+                            <td data-label="Matthew">-</td>
+                            <td data-label="Mark">-</td>
+                            <td data-label="Luke">1:26-38</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">6 months before birth; miraculous conception</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Birth of Jesus</td>
-                            <td>2:1-12</td>
-                            <td>-</td>
-                            <td>2:1-20</td>
-                            <td>1:1-18</td>
-                            <td>~4 BC, Bethlehem; angels announce to shepherds</td>
+                            <td data-label="Event">Birth of Jesus</td>
+                            <td data-label="Matthew">2:1-12</td>
+                            <td data-label="Mark">-</td>
+                            <td data-label="Luke">2:1-20</td>
+                            <td data-label="John">1:1-18</td>
+                            <td data-label="Timeline">~4 BC, Bethlehem; angels announce to shepherds</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Visit of the Magi</td>
-                            <td>2:1-12</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>Wise men bring gifts of gold, frankincense, and myrrh</td>
+                            <td data-label="Event">Visit of the Magi</td>
+                            <td data-label="Matthew">2:1-12</td>
+                            <td data-label="Mark">-</td>
+                            <td data-label="Luke">-</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Wise men bring gold, frankincense, myrrh</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Baptism of Jesus</td>
-                            <td>3:13-17</td>
-                            <td>1:9-11</td>
-                            <td>3:21-22</td>
-                            <td>1:29-34</td>
-                            <td>~AD 26-27; Holy Spirit descends as dove; voice from heaven</td>
+                            <td data-label="Event">Baptism of Jesus</td>
+                            <td data-label="Matthew">3:13-17</td>
+                            <td data-label="Mark">1:9-11</td>
+                            <td data-label="Luke">3:21-22</td>
+                            <td data-label="John">1:29-34</td>
+                            <td data-label="Timeline">~AD 26-27; Holy Spirit as dove; voice from heaven</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Temptation in Desert</td>
-                            <td>4:1-11</td>
-                            <td>1:12-13</td>
-                            <td>4:1-13</td>
-                            <td>-</td>
-                            <td>~40 days; Satan tempts Jesus with food, power, and kingdoms</td>
+                            <td data-label="Event">Temptation in Desert</td>
+                            <td data-label="Matthew">4:1-11</td>
+                            <td data-label="Mark">1:12-13</td>
+                            <td data-label="Luke">4:1-13</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">~40 days; Satan tempts with food, power, kingdoms</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">First Disciples Called</td>
-                            <td>4:18-22</td>
-                            <td>1:16-20</td>
-                            <td>5:1-11</td>
-                            <td>1:35-51</td>
-                            <td>Simon Peter, Andrew, James, John; Philip, Nathanael; miraculous catch of fish</td>
+                            <td data-label="Event">Calls First Disciples</td>
+                            <td data-label="Matthew">4:18-22</td>
+                            <td data-label="Mark">1:16-20</td>
+                            <td data-label="Luke">5:1-11</td>
+                            <td data-label="John">1:35-51</td>
+                            <td data-label="Timeline">Peter, Andrew, James, John; miraculous catch of fish</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Water Turned to Wine</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>2:1-11</td>
-                            <td>First miracle; at wedding in Cana of Galilee; 6 stone pots</td>
+                            <td data-label="Event">Water into Wine</td>
+                            <td data-label="Matthew">-</td>
+                            <td data-label="Mark">-</td>
+                            <td data-label="Luke">-</td>
+                            <td data-label="John">2:1-11</td>
+                            <td data-label="Timeline">First miracle; wedding at Cana</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Cleansing of Temple</td>
-                            <td>21:12-17</td>
-                            <td>11:15-19</td>
-                            <td>19:45-48</td>
-                            <td>2:13-22</td>
-                            <td>Jesus drives out money changers; "My Father's house is for prayer"</td>
+                            <td data-label="Event">Sermon on the Mount</td>
+                            <td data-label="Matthew">5:1-7:29</td>
+                            <td data-label="Mark">-</td>
+                            <td data-label="Luke">6:20-49</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Beatitudes, Lord's Prayer, Kingdom teachings</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Nicodemus & Born Again</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>3:1-21</td>
-                            <td>Pharisee visits Jesus at night; teaching on new birth and eternal life</td>
+                            <td data-label="Event">Heals Leper</td>
+                            <td data-label="Matthew">8:1-4</td>
+                            <td data-label="Mark">1:40-45</td>
+                            <td data-label="Luke">5:12-16</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Jesus touches leper; news spreads</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Woman at the Well</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>4:1-42</td>
-                            <td>Jesus reveals her past; offers living water; she becomes first evangelist</td>
+                            <td data-label="Event">Heals Centurion's Servant</td>
+                            <td data-label="Matthew">8:5-13</td>
+                            <td data-label="Mark">-</td>
+                            <td data-label="Luke">7:1-10</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Healing from distance; amazing faith</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Heals Nobleman's Son</td>
-                            <td>8:5-13</td>
-                            <td>-</td>
-                            <td>7:1-10</td>
-                            <td>4:43-54</td>
-                            <td>Healing from distance; "your faith has made you well"</td>
+                            <td data-label="Event">Heals Peter's Mother-in-law</td>
+                            <td data-label="Matthew">8:14-15</td>
+                            <td data-label="Mark">1:29-31</td>
+                            <td data-label="Luke">4:38-39</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Fever healed; she immediately serves</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Sermon on the Mount</td>
-                            <td>5:1-7:29</td>
-                            <td>-</td>
-                            <td>6:20-49</td>
-                            <td>-</td>
-                            <td>Beatitudes, Lord's Prayer, Kingdom teachings, Sermon on the Plain</td>
+                            <td data-label="Event">Calms the Storm</td>
+                            <td data-label="Matthew">8:23-27</td>
+                            <td data-label="Mark">4:35-41</td>
+                            <td data-label="Luke">8:22-25</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Rebukes wind and sea; disciples fear and believe</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Heals Leper</td>
-                            <td>8:1-4</td>
-                            <td>1:40-45</td>
-                            <td>5:12-16</td>
-                            <td>-</td>
-                            <td>Jesus touches leper; commands secrecy but news spreads</td>
+                            <td data-label="Event">Demon-Possessed Demoniacs</td>
+                            <td data-label="Matthew">8:28-34</td>
+                            <td data-label="Mark">5:1-20</td>
+                            <td data-label="Luke">8:26-39</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Legion of demons cast into swine; men freed</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Heals Centurion's Servant</td>
-                            <td>8:5-13</td>
-                            <td>-</td>
-                            <td>7:1-10</td>
-                            <td>-</td>
-                            <td>Gentile faith; Jesus amazed at his trust</td>
+                            <td data-label="Event">Woman with Issue of Blood</td>
+                            <td data-label="Matthew">9:20-22</td>
+                            <td data-label="Mark">5:25-34</td>
+                            <td data-label="Luke">8:43-48</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Touched hem of garment; 12-year condition healed</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Heals Peter's Mother-in-law</td>
-                            <td>8:14-15</td>
-                            <td>1:29-31</td>
-                            <td>4:38-39</td>
-                            <td>-</td>
-                            <td>Fever healed; she immediately serves them</td>
+                            <td data-label="Event">Raises Jairus' Daughter</td>
+                            <td data-label="Matthew">9:18-26</td>
+                            <td data-label="Mark">5:21-43</td>
+                            <td data-label="Luke">8:40-56</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Dead child raised; "she is not dead, but sleepeth"</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Calms the Storm</td>
-                            <td>8:23-27</td>
-                            <td>4:35-41</td>
-                            <td>8:22-25</td>
-                            <td>-</td>
-                            <td>Jesus rebukes wind and sea; disciples fear and believe</td>
+                            <td data-label="Event">Chooses Twelve Apostles</td>
+                            <td data-label="Matthew">10:1-4</td>
+                            <td data-label="Mark">3:13-19</td>
+                            <td data-label="Luke">6:12-16</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Twelve chosen as foundation of church</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Demon-Possessed Demoniacs</td>
-                            <td>8:28-34</td>
-                            <td>5:1-20</td>
-                            <td>8:26-39</td>
-                            <td>-</td>
-                            <td>Legion of demons cast into swine herd; men freed and healed</td>
+                            <td data-label="Event">Feeds 5,000</td>
+                            <td data-label="Matthew">14:15-21</td>
+                            <td data-label="Mark">6:30-44</td>
+                            <td data-label="Luke">9:10-17</td>
+                            <td data-label="John">6:1-14</td>
+                            <td data-label="Timeline">~AD 29; multiplies 5 loaves and 2 fish</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Heals Woman with Issue of Blood</td>
-                            <td>9:20-22</td>
-                            <td>5:25-34</td>
-                            <td>8:43-48</td>
-                            <td>-</td>
-                            <td>Touched hem of garment; faith healed her 12-year condition</td>
+                            <td data-label="Event">Walks on Water</td>
+                            <td data-label="Matthew">14:22-33</td>
+                            <td data-label="Mark">6:45-52</td>
+                            <td data-label="Luke">-</td>
+                            <td data-label="John">6:16-21</td>
+                            <td data-label="Timeline">Peter tries walking to Jesus; "Fear not"</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Raises Jairus' Daughter</td>
-                            <td>9:18-26</td>
-                            <td>5:21-43</td>
-                            <td>8:40-56</td>
-                            <td>-</td>
-                            <td>Girl dead; Jesus raises her; "the child is not dead, but sleepeth"</td>
+                            <td data-label="Event">Feeds 4,000</td>
+                            <td data-label="Matthew">15:32-39</td>
+                            <td data-label="Mark">8:1-10</td>
+                            <td data-label="Luke">-</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">Seven loaves and few fish; all satisfied</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Heals Two Blind Men</td>
-                            <td>9:27-31</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>"According to your faith be it unto you"; follows Jesus</td>
+                            <td data-label="Event">Transfiguration</td>
+                            <td data-label="Matthew">17:1-13</td>
+                            <td data-label="Mark">9:2-13</td>
+                            <td data-label="Luke">9:28-36</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">~AD 29; radiates light; Moses & Elijah appear</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Heals Dumb Demoniac</td>
-                            <td>9:32-34</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>Pharisees claim Jesus casts out demons by power of Satan</td>
+                            <td data-label="Event">Heals Blind Bartimaeus</td>
+                            <td data-label="Matthew">20:29-34</td>
+                            <td data-label="Mark">10:46-52</td>
+                            <td data-label="Luke">18:35-43</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">By roadside; faith makes him whole</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Calls Matthew/Levi</td>
-                            <td>9:9-13</td>
-                            <td>2:14-17</td>
-                            <td>5:27-32</td>
-                            <td>-</td>
-                            <td>Tax collector becomes apostle; "I came not to call the righteous"</td>
+                            <td data-label="Event">Raises Lazarus</td>
+                            <td data-label="Matthew">-</td>
+                            <td data-label="Mark">-</td>
+                            <td data-label="Luke">-</td>
+                            <td data-label="John">11:1-44</td>
+                            <td data-label="Timeline">Dead 4 days; "Lazarus, come forth!"; greatest miracle</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Chooses Twelve Apostles</td>
-                            <td>10:1-4</td>
-                            <td>3:13-19</td>
-                            <td>6:12-16</td>
-                            <td>-</td>
-                            <td>Peter, James, John, Andrew, Philip, Bartholomew, Matthew, Thomas, James, Thaddeus, Simon, Judas</td>
+                            <td data-label="Event">Triumphal Entry</td>
+                            <td data-label="Matthew">21:1-11</td>
+                            <td data-label="Mark">11:1-11</td>
+                            <td data-label="Luke">19:28-40</td>
+                            <td data-label="John">12:12-19</td>
+                            <td data-label="Timeline">Palm Sunday; "Hosanna to the Son of David"</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Heals Man with Withered Hand</td>
-                            <td>12:9-14</td>
-                            <td>3:1-6</td>
-                            <td>6:6-11</td>
-                            <td>-</td>
-                            <td>On Sabbath; Pharisees plot to destroy Jesus</td>
+                            <td data-label="Event">Last Supper</td>
+                            <td data-label="Matthew">26:17-29</td>
+                            <td data-label="Mark">14:12-25</td>
+                            <td data-label="Luke">22:7-20</td>
+                            <td data-label="John">13:1-17</td>
+                            <td data-label="Timeline">Passover meal; washes feet; breaks bread</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Feeds 5,000</td>
-                            <td>14:15-21</td>
-                            <td>6:30-44</td>
-                            <td>9:10-17</td>
-                            <td>6:1-14</td>
-                            <td>~AD 29; multiplies 5 loaves and 2 fish; 12 baskets of leftovers</td>
+                            <td data-label="Event">Gethsemane Prayer</td>
+                            <td data-label="Matthew">26:36-46</td>
+                            <td data-label="Mark">14:32-42</td>
+                            <td data-label="Luke">22:39-46</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">"Not my will"; agony; blood-like sweat</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Walks on Water</td>
-                            <td>14:22-33</td>
-                            <td>6:45-52</td>
-                            <td>-</td>
-                            <td>6:16-21</td>
-                            <td>After feeding 5,000; Peter tries to walk to Jesus; "Fear not"</td>
+                            <td data-label="Event">Arrested</td>
+                            <td data-label="Matthew">26:47-56</td>
+                            <td data-label="Mark">14:43-52</td>
+                            <td data-label="Luke">22:47-53</td>
+                            <td data-label="John">18:1-11</td>
+                            <td data-label="Timeline">Betrayed by Judas; heals servant's ear</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Teaches on Bread of Life</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>6:22-59</td>
-                            <td>"I am the bread of life"; "Eat my flesh and drink my blood"</td>
+                            <td data-label="Event">Trial Before Pilate</td>
+                            <td data-label="Matthew">27:1-26</td>
+                            <td data-label="Mark">15:1-15</td>
+                            <td data-label="Luke">23:1-25</td>
+                            <td data-label="John">18:28-40</td>
+                            <td data-label="Timeline">"What is truth?"; sentenced to death</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Heals Canaanite Woman's Daughter</td>
-                            <td>15:21-28</td>
-                            <td>7:24-30</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>Gentile woman; great faith; "crumbs are enough" for healing</td>
+                            <td data-label="Event">Crucifixion</td>
+                            <td data-label="Matthew">27:26-56</td>
+                            <td data-label="Mark">15:15-41</td>
+                            <td data-label="Luke">23:26-49</td>
+                            <td data-label="John">19:16-37</td>
+                            <td data-label="Timeline">Friday ~AD 30; darkness; temple veil torn</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Feeds 4,000</td>
-                            <td>15:32-39</td>
-                            <td>8:1-10</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>Seven loaves and few fish; all eat; baskets of leftovers</td>
+                            <td data-label="Event">Resurrection</td>
+                            <td data-label="Matthew">28:1-10</td>
+                            <td data-label="Mark">16:1-8</td>
+                            <td data-label="Luke">24:1-12</td>
+                            <td data-label="John">20:1-9</td>
+                            <td data-label="Timeline">Sunday ~AD 30; "He is risen"</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Heals Blind and Deaf Man</td>
-                            <td>-</td>
-                            <td>7:31-37</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>"Ephphatha" (be opened); completely healed and speaks clearly</td>
+                            <td data-label="Event">Post-Resurrection Appearances</td>
+                            <td data-label="Matthew">28:9-10</td>
+                            <td data-label="Mark">16:9-18</td>
+                            <td data-label="Luke">24:13-49</td>
+                            <td data-label="John">20:10-31</td>
+                            <td data-label="Timeline">Mary Magdalene, disciples, Emmaus, Thomas; 40 days</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Transfiguration</td>
-                            <td>17:1-13</td>
-                            <td>9:2-13</td>
-                            <td>9:28-36</td>
-                            <td>-</td>
-                            <td>~AD 29; Jesus radiates light; Moses & Elijah appear; voice affirms sonship</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Heals Epileptic Boy</td>
-                            <td>17:14-21</td>
-                            <td>9:14-29</td>
-                            <td>9:37-43</td>
-                            <td>-</td>
-                            <td>Demon causes convulsions; disciples cannot heal; Jesus casts it out</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Temple Tax from Fish's Mouth</td>
-                            <td>17:24-27</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>Miraculous provision of tax money; Peter catches fish with coin in its mouth</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Teaching on Forgiveness</td>
-                            <td>18:21-35</td>
-                            <td>-</td>
-                            <td>17:3-4</td>
-                            <td>-</td>
-                            <td>Parable of unmerciful servant; "forgive seventy times seven"</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Heals Blind Man in Bethsaida</td>
-                            <td>-</td>
-                            <td>8:22-26</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>Jesus spits on eyes; healing in stages; "see clearly"</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Heals Ten Lepers</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>17:11-19</td>
-                            <td>-</td>
-                            <td>One Samaritan returns to give thanks; others don't</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Heals Blind Man Bartimaeus</td>
-                            <td>20:29-34</td>
-                            <td>10:46-52</td>
-                            <td>18:35-43</td>
-                            <td>-</td>
-                            <td>By the roadside; faith makes him whole; he follows Jesus</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Raises Lazarus</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>11:1-44</td>
-                            <td>Dead 4 days; Jesus weeps; "Lazarus, come forth!"; greatest miracle</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Woman Anoints Jesus</td>
-                            <td>26:6-13</td>
-                            <td>14:3-9</td>
-                            <td>7:36-50</td>
-                            <td>12:1-8</td>
-                            <td>Alabaster jar of ointment; prepares Him for burial; "sins forgiven"</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Triumphal Entry into Jerusalem</td>
-                            <td>21:1-11</td>
-                            <td>11:1-11</td>
-                            <td>19:28-40</td>
-                            <td>12:12-19</td>
-                            <td>Palm Sunday; crowd waves branches; "Hosanna to the Son of David"</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Heals Blind and Lame at Temple</td>
-                            <td>21:14-16</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>After entry; in temple; "Out of mouths of babes" praise God</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Curses Fig Tree</td>
-                            <td>21:18-22</td>
-                            <td>11:12-14, 20-24</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>No fruit found; withers; teaches about faith and prayer</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Jesus I AM Statements</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>6:35; 8:12; 10:7; 10:11; 11:25; 14:6; 15:1</td>
-                            <td>Bread of Life, Light of World, Door, Good Shepherd, Resurrection, Way/Truth/Life, True Vine</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Last Supper / Communion</td>
-                            <td>26:17-29</td>
-                            <td>14:12-25</td>
-                            <td>22:7-20</td>
-                            <td>13:1-17</td>
-                            <td>Passover meal; Jesus washes feet; breaks bread; pours wine; predicts betrayal</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Gethsemane Prayer</td>
-                            <td>26:36-46</td>
-                            <td>14:32-42</td>
-                            <td>22:39-46</td>
-                            <td>-</td>
-                            <td>"Not my will but thine be done"; Jesus in agony; blood-like sweat</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Jesus Arrested</td>
-                            <td>26:47-56</td>
-                            <td>14:43-52</td>
-                            <td>22:47-53</td>
-                            <td>18:1-11</td>
-                            <td>Betrayed by Judas with a kiss; disciple cuts off servant's ear; Jesus heals it</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Trial Before Sanhedrin</td>
-                            <td>26:57-68</td>
-                            <td>14:53-65</td>
-                            <td>22:54-71</td>
-                            <td>-</td>
-                            <td>Questioned under oath; condemned for blasphemy; mocked and struck</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Peter's Denial</td>
-                            <td>26:69-75</td>
-                            <td>14:66-72</td>
-                            <td>22:54-62</td>
-                            <td>13:36-38; 18:15-27</td>
-                            <td>Three times denies knowing Jesus; weeps bitterly</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Trial Before Pilate</td>
-                            <td>27:1-26</td>
-                            <td>15:1-15</td>
-                            <td>23:1-25</td>
-                            <td>18:28-40</td>
-                            <td>Pilate finds no fault; asks about kingship; "What is truth?"</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Crucifixion</td>
-                            <td>27:26-56</td>
-                            <td>15:15-41</td>
-                            <td>23:26-49</td>
-                            <td>19:16-37</td>
-                            <td>Friday ~AD 30; between two thieves; darkness; Jesus dies; temple veil torn</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Last Words on Cross</td>
-                            <td>27:46, 50</td>
-                            <td>15:34, 37</td>
-                            <td>23:34, 46</td>
-                            <td>19:26, 30</td>
-                            <td>"Father forgive them"; "It is finished"; "Into thy hands I commit my spirit"</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Burial</td>
-                            <td>27:57-61</td>
-                            <td>15:42-47</td>
-                            <td>23:50-56</td>
-                            <td>19:38-42</td>
-                            <td>Joseph of Arimathea; new tomb; stone rolled; women watch</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Resurrection</td>
-                            <td>28:1-10</td>
-                            <td>16:1-8</td>
-                            <td>24:1-12</td>
-                            <td>20:1-9</td>
-                            <td>Sunday ~AD 30; women visit tomb; find it empty; angel announces "He is risen"</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Post-Resurrection Appearances</td>
-                            <td>28:9-10, 16-17</td>
-                            <td>16:9-18</td>
-                            <td>24:13-49</td>
-                            <td>20:10-31; 21:1-14</td>
-                            <td>Mary Magdalene, disciples, Emmaus, Thomas, Galilee; 40 days of appearances</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Great Commission</td>
-                            <td>28:18-20</td>
-                            <td>16:14-18</td>
-                            <td>24:47-49</td>
-                            <td>20:21</td>
-                            <td>"Go ye therefore and teach all nations"; "I am with you always"</td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 600;">Ascension</td>
-                            <td>-</td>
-                            <td>16:19-20</td>
-                            <td>24:50-53</td>
-                            <td>-</td>
-                            <td>~40 days after resurrection; Jesus taken up into heaven; promise of Holy Spirit</td>
+                            <td data-label="Event">Ascension</td>
+                            <td data-label="Matthew">-</td>
+                            <td data-label="Mark">16:19-20</td>
+                            <td data-label="Luke">24:50-53</td>
+                            <td data-label="John">-</td>
+                            <td data-label="Timeline">~40 days after resurrection; taken up; Holy Spirit promised</td>
                         </tr>
                     </tbody>
                 </table>
@@ -896,7 +782,7 @@
 
         <section id="archaeology">
             <h2>Biblical Archaeology</h2>
-            <p class="section-intro">Archaeological discoveries that illuminate and confirm the historical context of biblical narratives, from ancient cities to inscriptions and artifacts.</p>
+            <p class="section-intro">Archaeological discoveries that illuminate and confirm the historical context of biblical narratives.</p>
 
             <div class="table-wrapper">
                 <table>
@@ -905,63 +791,63 @@
                             <th>Discovery</th>
                             <th>Location</th>
                             <th>Description</th>
-                            <th>Biblical Significance</th>
+                            <th>Significance</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td style="font-weight: 600;">The Tell Dan Stele</td>
-                            <td>Tel Dan, Israel</td>
-                            <td>An Aramaic stone monument from the 9th century BC that mentions the "House of David," providing extrabiblical evidence of the historical David and his dynasty.</td>
-                            <td>Confirms the existence of David as a historical figure and validates biblical genealogies of Judean kings.</td>
+                            <td data-label="Discovery">Tell Dan Stele</td>
+                            <td data-label="Location">Tel Dan, Israel</td>
+                            <td data-label="Description">Aramaic monument from 9th century BC mentioning "House of David," providing extrabiblical evidence of David's historical existence.</td>
+                            <td data-label="Significance">Confirms David as historical figure and validates biblical genealogies</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">The Pool of Bethesda</td>
-                            <td>Jerusalem, Israel</td>
-                            <td>An ancient pool where Jesus healed a man on the Sabbath (John 5:2-9). The pool's exact location and structure were confirmed through archaeological excavation in the 19th century.</td>
-                            <td>Validates the gospel account's topographical details and demonstrates John's knowledge of first-century Jerusalem.</td>
+                            <td data-label="Discovery">Pool of Bethesda</td>
+                            <td data-label="Location">Jerusalem, Israel</td>
+                            <td data-label="Description">Ancient pool where Jesus healed a man on the Sabbath (John 5:2-9). Location confirmed through 19th century archaeology.</td>
+                            <td data-label="Significance">Validates gospel topography and John's knowledge of first-century Jerusalem</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">The Walls of Jericho</td>
-                            <td>Jericho, West Bank</td>
-                            <td>Archaeological excavations have revealed multiple city walls and destruction layers at Tell es-Sultan, including evidence of destruction in the late Bronze Age consistent with the conquest narrative.</td>
-                            <td>Provides archaeological context for the biblical account of Joshua's conquest, though dating remains debated among scholars.</td>
+                            <td data-label="Discovery">Walls of Jericho</td>
+                            <td data-label="Location">Jericho, West Bank</td>
+                            <td data-label="Description">Multiple city walls and destruction layers at Tell es-Sultan, including late Bronze Age destruction evidence.</td>
+                            <td data-label="Significance">Provides context for Joshua's conquest, though dating remains debated</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">The Temple Mount Stones</td>
-                            <td>Jerusalem, Israel</td>
-                            <td>Massive foundation stones from the Second Temple (built ~20 BC) still visible today, including the site where Jesus taught and overturned money changers' tables.</td>
-                            <td>Physical evidence of the temple Jesus visited and provides context for the gospel accounts of his ministry.</td>
+                            <td data-label="Discovery">Temple Mount Stones</td>
+                            <td data-label="Location">Jerusalem, Israel</td>
+                            <td data-label="Description">Massive foundation stones from Second Temple (~20 BC), site where Jesus taught and overturned money changers' tables.</td>
+                            <td data-label="Significance">Physical evidence of temple Jesus visited and context for gospel accounts</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">The Dead Sea Scrolls</td>
-                            <td>Qumran, West Bank</td>
-                            <td>Nearly 900 ancient manuscripts discovered in caves near the Dead Sea, dating from the 3rd century BC to 1st century AD, including Hebrew Bible texts and sectarian documents.</td>
-                            <td>Provides earliest known biblical manuscripts, confirming the accuracy of Old Testament texts and offering insights into Second Temple Judaism.</td>
+                            <td data-label="Discovery">Dead Sea Scrolls</td>
+                            <td data-label="Location">Qumran, West Bank</td>
+                            <td data-label="Description">Nearly 900 ancient manuscripts from caves near Dead Sea, 3rd century BC to 1st century AD, including Hebrew Bible texts.</td>
+                            <td data-label="Significance">Earliest biblical manuscripts confirming Old Testament accuracy and insights into Second Temple Judaism</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">Pontius Pilate Stone</td>
-                            <td>Caesarea Maritima, Israel</td>
-                            <td>A limestone block bearing Pontius Pilate's name and title, discovered in 1961, confirming his role as prefect of Judea during Jesus' ministry.</td>
-                            <td>First archaeological evidence of Pilate's existence and official status, validating gospel accounts of his role in Jesus' crucifixion.</td>
+                            <td data-label="Discovery">Pontius Pilate Stone</td>
+                            <td data-label="Location">Caesarea Maritima, Israel</td>
+                            <td data-label="Description">Limestone block bearing Pontius Pilate's name and title as prefect, discovered in 1961.</td>
+                            <td data-label="Significance">First archaeological evidence of Pilate's existence and official status</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">The Siloam Pool</td>
-                            <td>Jerusalem, Israel</td>
-                            <td>An ancient stepped pool near Jerusalem where Jesus healed a blind man (John 9:1-7). The pool's discovery in 2004 provided dramatic confirmation of the gospel location.</td>
-                            <td>Archaeological evidence of a gospel miracle site with precise geographical and architectural details.</td>
+                            <td data-label="Discovery">Siloam Pool</td>
+                            <td data-label="Location">Jerusalem, Israel</td>
+                            <td data-label="Description">Ancient stepped pool where Jesus healed a blind man (John 9:1-7). Discovered in 2004.</td>
+                            <td data-label="Significance">Archaeological evidence of gospel miracle site with precise geographical details</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">House of St. Peter</td>
-                            <td>Capernaum, Israel</td>
-                            <td>Remains of Peter's home in Capernaum identified through archaeology and supported by early Christian tradition. Jesus healed Peter's mother-in-law here (Mark 1:29-31).</td>
-                            <td>Connects specific biblical events to identified first-century domestic structures in Galilee.</td>
+                            <td data-label="Discovery">House of St. Peter</td>
+                            <td data-label="Location">Capernaum, Israel</td>
+                            <td data-label="Description">Remains of Peter's home identified through archaeology. Jesus healed Peter's mother-in-law here.</td>
+                            <td data-label="Significance">Connects biblical events to identified first-century domestic structures</td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 600;">The Hezekiah Tunnel</td>
-                            <td>Jerusalem, Israel</td>
-                            <td>An underground water channel carved in the 8th century BC by order of King Hezekiah to bring water into Jerusalem during an Assyrian siege (2 Kings 20:20).</td>
-                            <td>Physical archaeological evidence of a biblical king's engineering project and military preparations mentioned in Scripture.</td>
+                            <td data-label="Discovery">Hezekiah Tunnel</td>
+                            <td data-label="Location">Jerusalem, Israel</td>
+                            <td data-label="Description">Underground water channel carved in 8th century BC by King Hezekiah during Assyrian siege (2 Kings 20:20).</td>
+                            <td data-label="Significance">Physical evidence of biblical king's engineering project and military preparations</td>
                         </tr>
                     </tbody>
                 </table>
